@@ -1,0 +1,38 @@
+name: Upload Plakate
+
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-plakate.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Plakat-Dateien herunterladen
+        run: |
+          mkdir -p plakate
+          curl -fsSL -o plakate/entwurf_1_eiffelturm_A3_300dpi.jpg "https://mistralaiblackforestprod.blob.core.windows.net/code-interpreter/codeinterpreter/0b97/4197/-c38/0-436d-9342-faff2e52ac05?se=2026-12-01T20%3A28%3A39Z&sp=r&sv=2026-02-06&sr=b&skoid=8aae9820-8683-45ec-b557-e441def5aa94&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-12-01T19%3A28%3A39Z&ske=2026-12-01T20%3A28%3A39Z&sks=b&skv=2026-02-06&sig=bY5jS09cNX9JRwcNsNwMPvCI3aOVkC/WyVKnD1uMrtY%3D"
+          curl -fsSL -o plakate/entwurf_1_eiffelturm_preview.png "https://mistralaiblackforestprod.blob.core.windows.net/code-interpreter/codeinterpreter/2492/b40c/-161/4-437e-afed-46ce948d9728?se=2026-12-01T20%3A28%3A39Z&sp=r&sv=2026-02-06&sr=b&skoid=8aae9820-8683-45ec-b557-e441def5aa94&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-12-01T19%3A28%3A39Z&ske=2026-12-01T20%3A28%3A39Z&sks=b&skv=2026-02-06&sig=IMj1o4XvMg/CtiFqDB4KKJ0tvxGtrZ9NDPZqx0tpaoQ%3D"
+          curl -fsSL -o plakate/entwurf_2_sacre_coeur_A3_300dpi.jpg "https://mistralaiblackforestprod.blob.core.windows.net/code-interpreter/codeinterpreter/626b/ad69/-da2/0-43cc-b527-3ecec5c8943f?se=2026-12-01T20%3A28%3A39Z&sp=r&sv=2026-02-06&sr=b&skoid=8aae9820-8683-45ec-b557-e441def5aa94&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-12-01T19%3A28%3A39Z&ske=2026-12-01T20%3A28%3A39Z&sks=b&skv=2026-02-06&sig=pXq%2BKh%2B9QlkvN7%2BE1TpQALyXBQ0DZ1dl/86w90070Kw%3D"
+          curl -fsSL -o plakate/entwurf_2_sacre_coeur_preview.png "https://mistralaiblackforestprod.blob.core.windows.net/code-interpreter/codeinterpreter/819e/3bcc/-529/5-4dca-862c-564fbfd7678e?se=2026-12-01T20%3A28%3A39Z&sp=r&sv=2026-02-06&sr=b&skoid=8aae9820-8683-45ec-b557-e441def5aa94&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-12-01T19%3A28%3A39Z&ske=2026-12-01T20%3A28%3A39Z&sks=b&skv=2026-02-06&sig=vZSEA4CdaKLXuPaNeN4Grf7HiE3DA%2B8Q8kF1UknGYcA%3D"
+          curl -fsSL -o plakate/entwurf_3_notre_dame_A3_300dpi.jpg "https://mistralaiblackforestprod.blob.core.windows.net/code-interpreter/codeinterpreter/eb5d/f97b/-5bd/c-49c6-8f85-af47a0f05853?se=2026-12-01T20%3A28%3A39Z&sp=r&sv=2026-02-06&sr=b&skoid=8aae9820-8683-45ec-b557-e441def5aa94&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-12-01T19%3A28%3A39Z&ske=2026-12-01T20%3A28%3A39Z&sks=b&skv=2026-02-06&sig=JR3Zki1IWkdA4hK31aJy0kiUcUZCwfqmRx2GUtqG9QI%3D"
+          curl -fsSL -o plakate/entwurf_3_notre_dame_preview.png "https://mistralaiblackforestprod.blob.core.windows.net/code-interpreter/codeinterpreter/5c42/41bc/-89d/e-4b2a-ba1e-697b724b8891?se=2026-12-01T20%3A28%3A39Z&sp=r&sv=2026-02-06&sr=b&skoid=8aae9820-8683-45ec-b557-e441def5aa94&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-12-01T19%3A28%3A39Z&ske=2026-12-01T20%3A28%3A39Z&sks=b&skv=2026-02-06&sig=SWUcy2N2f1Fftepuo%2B1ok89tvbCxOqKHZ4jWfnCTnsU%3D"
+          ls -la plakate
+
+      - name: Dateien ins Repository committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plakate
+          if git diff --cached --quiet; then
+            echo "Keine Aenderungen"
+          else
+            git commit -m "Plakat-Entwuerfe: Mystere a Paris (3 Entwuerfe, DIN A3, 300 dpi)"
+            git push
+          fi
